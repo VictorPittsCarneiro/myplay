@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title id="ti">My Play</title>
+    <link id="ico" rel="shortcut icon" href="favicon.ico">
+    <!-- Bootstrap Core CSS -->
+    <link href="css/plugins/bootstrap/bootstrap-5.0.2-dist/css/bootstrap.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/plugins/jquery/sb-admin-2.css" rel="stylesheet">
+    <!-- Custom Fonts -->
+    <link href="css/fonts/fontawesome-6.6.0/css/fontawesome.css" rel="stylesheet" type="text/css">
+    <link href="css/fonts/fontawesome-6.6.0/css/solid.css" rel="stylesheet" type="text/css">
+    <link href="css/fonts/fontawesome-6.6.0/css/brands.css" rel="stylesheet" type="text/css">
+    <link href="css/fonts/fontawesome-6.6.0/css/v4-font-face.css" rel="stylesheet" type="text/css">
+    <!-- DataTables Responsive CSS -->
+    <link href="css/plugins/bootstrap/bootstrap-datetimepicker.css" rel="stylesheet">
+    <link href="css/plugins/jquery/slide.css" rel="stylesheet">
+    <link href="css/plugins/jquery-ui-1.14.0.custom/jquery-ui.min.css" rel="stylesheet">
+    <link href="css/plugins/bootstrap/dd.css" rel="stylesheet">
+    <link href="css/plugins/bootstrap/bootstrap-select.min.css" rel="stylesheet">
+    <link href="css/plugins/bootstrap/style_custon_pd_web.css" rel="stylesheet">
+
+    <div id="executor_pre" style="display:none"></div>
+
+    <script type="text/javascript" src="js/plugins/jquery/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="js/plugins/bootstrap/bootstrap-5.0.2-dist/js/bootstrap.min.js"></script>
+    <!-- <script type="text/javascript" src="css/fonts/@fortawesome/fontawesome-free/js/fontawesome.js"></script> -->
+    <!-- <script type="text/javascript" src="dist/js/sb-admin-2.js"></script> -->
+    <script type="text/javascript" src="js/plugins/jquery-ui-1.14.0.custom/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="js/plugins/jquery/jquery.mask.js"></script>
+    <script type="text/javascript" src="js/plugins/jquery/bootstrap-datetimepicker.js"></script>
+    <script type="text/javascript" src="js/plugins/jquery/jquery.cookie.js"></script>
+    <script type="text/javascript" src="js/plugins/datatables-responsive/dataTables.js"></script>
+    <script type="text/javascript" src="js/plugins/jquery/jquery.dd.min.js"></script>
+    <script type="text/javascript" src="js/plugins/bootstrap/bootstrap-5.0.2-dist/js/bootstrap-select.min.js"></script>
+    <script type="text/javascript" src="js/plugins/jquery/jquery.qrcode.js"></script>
+    <script type="text/javascript" src="js/plugins/jquery/tableExport.js"></script>
+    <script type="text/javascript" src="js/plugins/jquery/jquery.base64.js"></script>
+    <script type="text/javascript" src="js/plugins/jquery/html2canvas.js"></script>
+    <script type="text/javascript" src="js/plugins/jquery/jquery.tmpl.js"></script>
+    <script type="text/javascript" src="js/sys/abas.js"></script>
+    <script type="text/javascript" src="js/sys/modas.js"></script>
+    <script type="text/javascript" src="js/sys/ender.js"></script>
+    <script type="text/javascript" src="js/sys/menu.js"></script>
+    <script type="text/javascript" src="js/sys/login.js"></script>
+    <script type="text/javascript" src="js/apls/MyPlayY.js"></script>
+    <script type="text/javascript">
+        TOCANDO = "";
+        player = "";
+        LISTAYOUTUBE = [];
+        ORDEMLISTAYOUTUBE = [];
+        PLAYY = "";
+        
+        function add_form_list(){
+            var tn = `
+                    <label for="nvideo">Nome: </label><input type="text" name="nvideo" id="nvideo" value="joker"/>
+                    <label for="idvideo">Id Youtube: </label><input type="text" name="idvideo" id="idvideo" value="ZBUnW_aPKQg"/>
+                    <button class="btn btn-primary" onclick="addVdPl()">ADD</button>
+                    `;
+            $('#form_add_list').html(tn);
+        }
+        function mostra_opc_video(id){
+            var opItem = "#opc_p"+id;
+            $(opItem).show(500);
+        }
+        function volta_opc_video(id){
+            var opItem = "#opc_p"+id;
+            $(opItem).hide(500);
+        }
+    </script>
+    <style>
+        .container_play_list{
+            padding:1%;
+            margin-left:auto;
+            margin-right:auto;
+            background-color:transparent !important;
+        }
+        .camada_list_0{
+            background-color: transparent !important;
+            text-align: center;
+            border-color:transparent !important;
+            border-width:medium;padding:0%;
+            margin-bottom:0%;
+            width:100%;
+        }
+        .camada_list_1{
+            background-color: transparent !important;
+            width:100%;
+            border-color:black;
+            border-width:medium;
+            padding:0%;
+            margin:0%;
+        }
+        .camada_list_2{
+            background-color: transparent !important;
+            width:100%;
+            padding:2%;
+            margin:0%;
+        }
+        .camada_list_3{
+            font-size:large;
+            width:100%;
+            padding-bottom:2%;
+        }
+        .camada_dv_img_0{
+            padding:4%;
+            margin-left:0%;
+            margin-right:0%;
+            margin-bottom:0%;
+        }
+        .camada_sp_img_1{
+            min-width: 100%;
+            min-height: 100%; 
+            border-color: white; 
+            border-width: medium; 
+            padding: 0%; 
+            margin-top: 0px;
+        }
+        .img_play_list{
+            min-width:100%;
+            min-height:100%;
+            padding:0%;
+        }
+        .container_opt_item_play_list{
+            z-index:1;
+            position:absolute;
+            padding-top:35%;
+            padding-bottom:2%;
+            padding-left:3%;
+            padding-right:10%;
+            width:100%;
+            margin-top:-55%;
+            display:none;
+        }
+        .btn_play_item_list{
+            font-size:large;
+            border-color:black;
+            border-width:medium;
+            min-width:50%;
+            width:90%;
+            margin-top:2%;
+        }
+        .btn_remove_item_list{
+            font-size:large;
+            border-color:black;
+            border-width:medium;
+            min-width:50%;
+            width:90%;
+            margin-top:2%;
+        }
+        .btn_volta_opt_item_list{
+            color:white;
+            font-size:large;
+            border-color:black;
+            border-width:medium;
+            min-width:50%;
+            width:90%;
+            margin-top:2%;
+        }
+        .container_title_item_list{
+            border-color:black;
+            border-width:medium;
+            padding:2%;
+            text-align: center;
+            margin-top:-8%;
+        }
+    </style>
+
+    <!-- apls -->
+    <div id="apls_ad"></div>
+    <!-- apls -->
+</head>
+
+<body class="bg-dark">
+    <div id="baseplayer" class="mx-auto" style="z-index:1"></div>
+    <div id="listaplay" class="panel panel-primary row justify-content-sm-center justify-content-md-center justify-content-gl-center justify-content-xl-center container_play_list">
+    </div>
+    <div id="layoutAuthentication">
+        <div id="layoutAuthentication_footer">
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; Cditts Web 2024</div>
+                        <div class="container-fluid px-2" id="form_add_list">                          
+                        </div>
+                        <div>
+                            <a href="#">Privacy Policy</a>
+                            &middot;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <div id="moda" class="mx-auto" style="z-index:2"></div>
+    <div id="res_md" class="mx-auto" style="z-index:1"></div>
+    <div id="adicional" class="mx-auto" style="z-index:1"></div>
+    <div id="apls_ad"></div>
+    
+</body>
+<script type="text/javascript">
+    
+</script>
+<script type="text/javascript">
+    PLAYY = new MyPlayY();
+    function addVdPl(){
+        var nome = $('#nvideo').val();
+        var urlId = $('#idvideo').val();
+        PLAYY.setNome(nome);
+        PLAYY.setUrl(urlId);
+        PLAYY.setPlayList();
+    }
+    add_form_list();
+    PLAYY.setAutoPlayList();
+</script>
+</html>
